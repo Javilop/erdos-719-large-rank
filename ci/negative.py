@@ -8,6 +8,8 @@ cases = [
     ("repair budget", "Arithmetic", "P ≤ A", "P ≤ A + 1"),
     ("conditional budget", "Arithmetic", "16 * h ≤ p", "15 * h ≤ p"),
     ("isolation threshold", "Selection", "7 * (∑", "8 * (∑"),
+    ("zero-count rounding", "CapCut", "(h:ℝ) ≤ (1+2*ε)*z", "(h:ℝ) ≤ (1+ε)*z"),
+    ("density losses", "CapYield", "1-7*ε ≤ (1-3*ε)", "1-6*ε ≤ (1-3*ε)"),
 ]
 with TemporaryDirectory(dir=formal) as folder:
     file = Path(folder) / "Negative.lean"

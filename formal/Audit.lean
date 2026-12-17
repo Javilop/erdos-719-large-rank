@@ -1,4 +1,4 @@
-import Transfer
+import Full
 
 #print axioms SuperSauer.normalize
 #print axioms SuperSauer.conditional_sum
@@ -31,3 +31,30 @@ import Transfer
 #print axioms SuperSauer.choose_marginal
 #print axioms SuperSauer.face_cover_from_density
 #print axioms SuperSauer.erdos_719_from_density
+#print axioms SuperSauer.AffineCap.line_two
+#print axioms SuperSauer.AffineCap.nonsquare
+#print axioms SuperSauer.AffineCap.line_formula
+#print axioms SuperSauer.AffineCap.fibre_bound
+#print axioms SuperSauer.AffineCap.gate
+#print axioms SuperSauer.AffineCap.cap_of_good
+#print axioms SuperSauer.AffineCap.retain
+#print axioms SuperSauer.AffineCap.pr_singular
+#print axioms SuperSauer.AffineCap.pr_unclear
+#print axioms SuperSauer.AffineCap.zero_dispersion
+#print axioms SuperSauer.AffineCap.short_bound
+#print axioms SuperSauer.AffineCap.level_many
+#print axioms SuperSauer.AffineCap.affine_rich
+#print axioms SuperSauer.AffineCap.rich_dense
+#print axioms SuperSauer.AffineCap.lift_cap
+#print axioms SuperSauer.AffineCap.label_bad
+#print axioms SuperSauer.AffineCap.enlarge
+#print axioms SuperSauer.AffineCap.size_field
+#print axioms SuperSauer.AffineCap.cube_rich
+#print axioms SuperSauer.AffineCap.field_losses
+#print axioms SuperSauer.AffineCap.available_cut
+#print axioms SuperSauer.AffineCap.many_yield
+#print axioms SuperSauer.AffineCap.final_loss
+#print axioms SuperSauer.AffineCap.affine_all
+#print axioms SuperSauer.AffineCap.density_input
+#print axioms SuperSauer.face_cover_large_rank
+#print axioms SuperSauer.erdos_719_large_rank

@@ -45,7 +45,34 @@ reports = {
     "SuperSauer.factor_estimate",
     "SuperSauer.choose_marginal",
     "SuperSauer.face_cover_from_density",
-    "SuperSauer.erdos_719_from_density"
+    "SuperSauer.erdos_719_from_density",
+    "SuperSauer.AffineCap.line_two",
+    "SuperSauer.AffineCap.nonsquare",
+    "SuperSauer.AffineCap.line_formula",
+    "SuperSauer.AffineCap.fibre_bound",
+    "SuperSauer.AffineCap.gate",
+    "SuperSauer.AffineCap.cap_of_good",
+    "SuperSauer.AffineCap.retain",
+    "SuperSauer.AffineCap.pr_singular",
+    "SuperSauer.AffineCap.pr_unclear",
+    "SuperSauer.AffineCap.zero_dispersion",
+    "SuperSauer.AffineCap.short_bound",
+    "SuperSauer.AffineCap.level_many",
+    "SuperSauer.AffineCap.affine_rich",
+    "SuperSauer.AffineCap.rich_dense",
+    "SuperSauer.AffineCap.lift_cap",
+    "SuperSauer.AffineCap.label_bad",
+    "SuperSauer.AffineCap.enlarge",
+    "SuperSauer.AffineCap.size_field",
+    "SuperSauer.AffineCap.cube_rich",
+    "SuperSauer.AffineCap.field_losses",
+    "SuperSauer.AffineCap.available_cut",
+    "SuperSauer.AffineCap.many_yield",
+    "SuperSauer.AffineCap.final_loss",
+    "SuperSauer.AffineCap.affine_all",
+    "SuperSauer.AffineCap.density_input",
+    "SuperSauer.face_cover_large_rank",
+    "SuperSauer.erdos_719_large_rank"
 }
 
 def require(cond, msg):
@@ -86,8 +113,14 @@ def compare(directory):
     scope = "∃ r₀ : ℕ, ∀ r : ℕ, r₀ ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),"
     require(statement(source, r"erdos_719_from_density \(source : DensityInput\)") == scope + body,
             "Unexpected large-rank range or missing explicit input")
-    print(f"Five definitions and the restricted conclusion match Formal Conjectures at {rev}.")
-    print("Explicit hypothesis: DensityInput, the local cap density estimate.")
+    full = (formal / "Full.lean").read_text()
+    require(statement(full, "erdos_719_large_rank") == scope + body,
+            "Unexpected large-rank range or additional hypothesis")
+    require(statement(full, "face_cover_large_rank") ==
+            statement(source, r"face_cover_from_density \(source : DensityInput\)"),
+            "Unexpected change to the face-cover theorem")
+    print(f"Five definitions and the large-rank conclusion match Formal Conjectures at {rev}.")
+    print("Both conclusions in Full.lean have no density hypothesis.")
 
 def audit(log):
     actual = set()

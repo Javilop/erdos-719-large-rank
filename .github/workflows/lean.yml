@@ -6,7 +6,7 @@ permissions:
 
 jobs:
   verify:
-    name: Lean verification from the local density estimate
+    name: Lean verification including the local density estimate
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -54,11 +54,11 @@ jobs:
       - name: Public verification record
         run: |
           {
-            echo '## Erdős 719 · All orders in large rank · Explicit density input'
+            echo '## Erdős 719 · All orders in large rank · Full Lean proof'
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'Finite reduction and both implications from DensityInput checked. The cited Turán density result is an explicit hypothesis. Fresh kernel replay passed.'
+            echo 'Both theorems and the density estimate checked in Lean. No density hypothesis. Fresh kernel replay passed.'
             echo
             echo '~~~text'
             grep 'axioms' results/axioms.txt
