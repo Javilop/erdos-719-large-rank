@@ -1,4 +1,5 @@
 import Full
+import FixedCap
 
 #print axioms SuperSauer.normalize
 #print axioms SuperSauer.conditional_sum
@@ -58,3 +59,12 @@ import Full
 #print axioms SuperSauer.AffineCap.density_input
 #print axioms SuperSauer.face_cover_large_rank
 #print axioms SuperSauer.erdos_719_large_rank
+#print axioms SuperSauer.LogGain.chord
+#print axioms SuperSauer.LogGain.min_yield
+#print axioms SuperSauer.LogGain.small_cut
+#print axioms SuperSauer.LogGain.large_cut
+#print axioms SuperSauer.LogGain.cut_data
+#print axioms SuperSauer.LogGain.target_small
+#print axioms SuperSauer.LogGain.enough
+#print axioms SuperSauer.LogGain.survives
+#print axioms SuperSauer.LogGain.fixed_density

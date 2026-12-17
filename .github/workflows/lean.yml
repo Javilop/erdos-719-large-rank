@@ -23,6 +23,7 @@ jobs:
           git rev-parse HEAD | tee results/revision.txt
           sha256sum --check SHA256SUMS
           python3 -B ci/check.py | tee results/checks.txt
+          python3 -B ci/logarithm.py | tee results/logarithm.txt
           python3 -B ci/upstream.py --upstream | tee results/statement.txt
       - name: Install Lean 4.33.1
         run: bash ci/install-lean.sh
@@ -54,15 +55,15 @@ jobs:
       - name: Public verification record
         run: |
           {
-            echo '## Erdős 719 · All orders in large rank · Full Lean proof'
+            echo '## Erdős 719 · Main article and explicit marking lemma'
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'Both theorems and the density estimate checked in Lean. No density hypothesis. Fresh kernel replay passed.'
+            echo 'Main article fully checked, with no density hypothesis. Supplementary Lemma 7 also checked. Fresh kernel replay passed.'
             echo
             echo '~~~text'
             grep 'axioms' results/axioms.txt
-            cat results/statement.txt results/checks.txt results/negative.txt
+            cat results/statement.txt results/checks.txt results/logarithm.txt results/negative.txt
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload verification logs

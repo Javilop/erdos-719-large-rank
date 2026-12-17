@@ -10,6 +10,7 @@ cases = [
     ("isolation threshold", "Selection", "7 * (∑", "8 * (∑"),
     ("zero-count rounding", "CapCut", "(h:ℝ) ≤ (1+2*ε)*z", "(h:ℝ) ≤ (1+ε)*z"),
     ("density losses", "CapYield", "1-7*ε ≤ (1-3*ε)", "1-6*ε ≤ (1-3*ε)"),
+    ("explicit marking target", "CutBudget", "target d r ≤ 1/256 := by", "target d r ≤ 0 := by"),
 ]
 with TemporaryDirectory(dir=formal) as folder:
     file = Path(folder) / "Negative.lean"

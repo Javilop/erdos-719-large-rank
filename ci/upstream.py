@@ -72,7 +72,16 @@ reports = {
     "SuperSauer.AffineCap.affine_all",
     "SuperSauer.AffineCap.density_input",
     "SuperSauer.face_cover_large_rank",
-    "SuperSauer.erdos_719_large_rank"
+    "SuperSauer.erdos_719_large_rank",
+    "SuperSauer.LogGain.chord",
+    "SuperSauer.LogGain.min_yield",
+    "SuperSauer.LogGain.small_cut",
+    "SuperSauer.LogGain.large_cut",
+    "SuperSauer.LogGain.cut_data",
+    "SuperSauer.LogGain.target_small",
+    "SuperSauer.LogGain.enough",
+    "SuperSauer.LogGain.survives",
+    "SuperSauer.LogGain.fixed_density"
 }
 
 def require(cond, msg):

@@ -1,5 +1,5 @@
 name = "sauer719"
-version = "1.2.0"
+version = "1.3.0"
 defaultTargets = ["Sauer719"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Sauer719"
-roots = ["AffineAll", "AffineDensity", "Arithmetic", "Assembly", "Audit", "Averages", "Base", "Blow", "Bounds", "Budget", "CapCost", "CapCut", "CapRoom", "CapYield", "Charges", "Coins", "ColumnRank", "Contacts", "Costs", "Decomposition", "Dyadic", "Enlarge", "Estimate", "Experiment", "Extra", "Faces", "FieldCap", "Full", "Gate", "Heavy", "Interpolate", "Joint", "Levels", "LocalCounts", "LogScale", "Moments", "Omissions", "Packing", "Paraboloid", "Peel", "Permute", "Rates", "Reduction", "Relabel", "Repairs", "RepeatCap", "Restore", "Rich", "Sampling", "Saturate", "Selection", "Short", "Spread", "Statement", "Transfer", "Truncate"]
+roots = ["AffineAll", "AffineDensity", "Arithmetic", "Assembly", "Audit", "Averages", "Base", "Blow", "Bounds", "Budget", "CapCost", "CapCut", "CapRoom", "CapYield", "Charges", "Coins", "ColumnRank", "Contacts", "Costs", "CutBudget", "CutData", "CutEndpoints", "Decomposition", "Dyadic", "Enlarge", "Estimate", "Experiment", "Extra", "Faces", "FieldCap", "FixedCap", "Full", "Gate", "Heavy", "Interpolate", "Joint", "Levels", "LocalCounts", "LogScale", "Moments", "Omissions", "Packing", "Paraboloid", "Peel", "Permute", "Rates", "Reduction", "Relabel", "Repairs", "RepeatCap", "Restore", "Rich", "Sampling", "Saturate", "Selection", "Short", "Spread", "Statement", "Transfer", "Truncate"]
