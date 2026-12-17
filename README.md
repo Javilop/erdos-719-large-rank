@@ -18,7 +18,17 @@ $$k\ge 2^{1024d} \quad\Longrightarrow\quad \tau\le (k+2-3d)m.$$
 
 This supplies an explicit, very large threshold for #719. If $k=r+1$ meets the condition, we save at least $3(d-1)m$ parts compared with the simplex Turán number, where $m$ counts a largest edge-disjoint packing of simplices. The asymptotic saving in the face-cover estimate is at least $(15/1024-o(1))\log_2 k$ per packing member. The key change is to retain a triangle-free conflict graph from the sample and extract an independent set in it.
 
-**Verification of the supplement.** The proof is in the seven-page note. Lean proves the new explicit marking lemma, [Lemma 7](formal/FixedCap.lean), using [two cutoffs](formal/CutEndpoints.lean). The [exact checks](ci/logarithm.py) test the new estimates and count the possible common neighbours of touching sets and the independent-set completions on small graphs. The Lean proofs of the main article below do not certify the full logarithmic improvement.
+**The supplement has a complete Lean proof.** [Explicit.lean](formal/Explicit.lean) gives the finite bound (`logarithmic_explicit`), the saving in the decomposition (`decomposition_margin`) and the threshold $r+1\ge 2^{1024}$ for every order (`erdos_719_explicit`). [Logarithmic.lean](formal/Logarithmic.lean) proves `logarithmic_saving` for every fixed $0<c<15/1024$ with logarithms to base two.
+
+| Supplement | Main proof files |
+| --- | --- |
+| Lemma 3. Independent sets | [Occupancy](formal/Occupancy.lean), [extraction](formal/Triangle.lean) |
+| Lemma 4. Sampling | [Triple probabilities](formal/ThreeCoins.lean), [common neighbours](formal/Johnson.lean), [pruning](formal/GraphExtraction.lean), [heavy face](formal/LogHeavy.lean) |
+| Lemma 5. Degree limits and costs | [Truncation](formal/LogTruncate.lean), [dyadic reduction](formal/LogBudget.lean) |
+| Lemma 6. Random relabelling | [Cover and cost](formal/LogReduce.lean) |
+| Lemma 7. Explicit marking | [Two cutoffs](formal/CutEndpoints.lean), [local density](formal/FixedCap.lean) |
+
+The independent [exact checks](ci/logarithm.py) test the numerical estimates, common neighbours of touching sets and completions of independent sets on small graphs.
 
 ## Main article
 
@@ -42,7 +52,9 @@ See Sections 2–5 of the article for the argument and Section 6 for its relatio
 | Theorem 1 | [face_cover_large_rank](formal/Full.lean) | Unconditional, all finite families in large rank |
 | Corollary 2 | [erdos_719_large_rank](formal/Full.lean) | Unconditional, all orders in large rank |
 
-The audit compares five definitions and the restricted conclusion against a pinned version of Formal Conjectures, checks 67 axiom reports, rejects six changes that break the proofs and replays the kernel with fresh imports. The comparison checks the quantifiers of the final result separately from the axiom reports. The audit entry point [Audit.lean](formal/Audit.lean) imports the two final theorems.
+## Joint audit
+
+The [audit entry point](formal/Audit.lean) imports the final theorems of both articles. The [statement check](ci/upstream.py) compares five definitions and the decomposition conclusion against a pinned version of Formal Conjectures. It checks the quantifiers separately, including the explicit threshold, and also checks the statements of the margin and cover estimates. The audit checks 104 axiom reports, rejects eight edits that break the proofs and replays the kernel with fresh imports.
 
 [Exact checks](ci/check.py) independently enumerate small instances of the two packing geometry counts, test the parameter bounds including the truncation scale and enumerate the marking probabilities on a single set. They complement the formal proofs of the general estimates.
 

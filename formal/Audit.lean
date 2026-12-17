@@ -1,5 +1,6 @@
 import Full
-import FixedCap
+import Explicit
+import Logarithmic
 
 #print axioms SuperSauer.normalize
 #print axioms SuperSauer.conditional_sum
@@ -68,3 +69,40 @@ import FixedCap
 #print axioms SuperSauer.LogGain.enough
 #print axioms SuperSauer.LogGain.survives
 #print axioms SuperSauer.LogGain.fixed_density
+#print axioms SuperSauer.LogGain.freely
+#print axioms SuperSauer.LogGain.few_states
+#print axioms SuperSauer.LogGain.at_vertex
+#print axioms SuperSauer.LogGain.total_states
+#print axioms SuperSauer.LogGain.large_indep
+#print axioms SuperSauer.LogGain.triangle_extraction
+#print axioms SuperSauer.LogGain.mean_triple
+#print axioms SuperSauer.LogGain.sparse
+#print axioms SuperSauer.LogGain.deletion
+#print axioms SuperSauer.LogGain.mean_cost
+#print axioms SuperSauer.LogGain.triangle_cost
+#print axioms SuperSauer.LogGain.survive_col
+#print axioms SuperSauer.LogGain.improve
+#print axioms SuperSauer.LogGain.graph_extraction
+#print axioms SuperSauer.LogGain.quartic
+#print axioms SuperSauer.LogGain.Range.reserve
+#print axioms SuperSauer.LogGain.Range.ticket_cap
+#print axioms SuperSauer.LogGain.Range.tri_loss
+#print axioms SuperSauer.LogGain.triangle_count
+#print axioms SuperSauer.LogGain.shared_cost
+#print axioms SuperSauer.LogGain.degree_cost
+#print axioms SuperSauer.LogGain.pair_cost
+#print axioms SuperSauer.LogGain.all_triangles
+#print axioms SuperSauer.LogGain.heavy
+#print axioms SuperSauer.LogGain.dyadic
+#print axioms SuperSauer.LogGain.truncate
+#print axioms SuperSauer.LogGain.reduce_all
+#print axioms SuperSauer.LogGain.joint_le
+#print axioms SuperSauer.LogGain.deletion_choice
+#print axioms SuperSauer.LogGain.finite_cover
+#print axioms SuperSauer.LogGain.factor_loss
+#print axioms SuperSauer.LogGain.choose_log
+#print axioms SuperSauer.LogGain.enough_density
+#print axioms SuperSauer.LogGain.logarithmic_explicit
+#print axioms SuperSauer.LogGain.decomposition_margin
+#print axioms SuperSauer.LogGain.erdos_719_explicit
+#print axioms SuperSauer.LogGain.logarithmic_saving

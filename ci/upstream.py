@@ -81,7 +81,44 @@ reports = {
     "SuperSauer.LogGain.target_small",
     "SuperSauer.LogGain.enough",
     "SuperSauer.LogGain.survives",
-    "SuperSauer.LogGain.fixed_density"
+    "SuperSauer.LogGain.fixed_density",
+    "SuperSauer.LogGain.freely",
+    "SuperSauer.LogGain.few_states",
+    "SuperSauer.LogGain.at_vertex",
+    "SuperSauer.LogGain.total_states",
+    "SuperSauer.LogGain.large_indep",
+    "SuperSauer.LogGain.triangle_extraction",
+    "SuperSauer.LogGain.mean_triple",
+    "SuperSauer.LogGain.sparse",
+    "SuperSauer.LogGain.deletion",
+    "SuperSauer.LogGain.mean_cost",
+    "SuperSauer.LogGain.triangle_cost",
+    "SuperSauer.LogGain.survive_col",
+    "SuperSauer.LogGain.improve",
+    "SuperSauer.LogGain.graph_extraction",
+    "SuperSauer.LogGain.quartic",
+    "SuperSauer.LogGain.Range.reserve",
+    "SuperSauer.LogGain.Range.ticket_cap",
+    "SuperSauer.LogGain.Range.tri_loss",
+    "SuperSauer.LogGain.triangle_count",
+    "SuperSauer.LogGain.shared_cost",
+    "SuperSauer.LogGain.degree_cost",
+    "SuperSauer.LogGain.pair_cost",
+    "SuperSauer.LogGain.all_triangles",
+    "SuperSauer.LogGain.heavy",
+    "SuperSauer.LogGain.dyadic",
+    "SuperSauer.LogGain.truncate",
+    "SuperSauer.LogGain.reduce_all",
+    "SuperSauer.LogGain.joint_le",
+    "SuperSauer.LogGain.deletion_choice",
+    "SuperSauer.LogGain.finite_cover",
+    "SuperSauer.LogGain.factor_loss",
+    "SuperSauer.LogGain.choose_log",
+    "SuperSauer.LogGain.enough_density",
+    "SuperSauer.LogGain.logarithmic_explicit",
+    "SuperSauer.LogGain.decomposition_margin",
+    "SuperSauer.LogGain.erdos_719_explicit",
+    "SuperSauer.LogGain.logarithmic_saving"
 }
 
 def require(cond, msg):
@@ -128,6 +165,27 @@ def compare(directory):
     require(statement(full, "face_cover_large_rank") ==
             statement(source, r"face_cover_from_density \(source : DensityInput\)"),
             "Unexpected change to the face-cover theorem")
+    exp = (formal / "Explicit.lean").read_text()
+    scope_exp = "∀ r : ℕ, 2^1024 ≤ r+1 → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),"
+    require(statement(exp, "erdos_719_explicit") == scope_exp + body,
+            "The explicit theorem must have only the threshold in place of r ≥ 2")
+    require(statement(exp, "logarithmic_explicit") ==
+            "∀ d : ℕ, 1 ≤ d → ∀ r : ℕ, 2^(1024*d) ≤ r+1 → ∀ (n : ℕ) (F M : Family (Fin n)), "
+            "Uniform (r+1) F → MaximalSize F M → ∃ C : Family (Fin n), Uniform r C ∧ Covers F C ∧ "
+            "C.card + 3*d*M.card ≤ (r+3)*M.card", "Unexpected explicit covering statement")
+    require(statement(exp, "decomposition_margin") ==
+            "∀ d : ℕ, 1 ≤ d → ∀ r : ℕ, 2^(1024*d) ≤ r+1 → ∀ (n : ℕ) (H M : Family (Fin n)), "
+            "H.IsUniform r → MaximalSize (simplices H r) M → ∃ D : Finset (Finset (Fin n)), "
+            "H.IsCompleteHypergraphDecomposition r D ∧ D.card + 3*(d-1)*M.card ≤ "
+            "Hypergraph.cliqueExtremalNumber n r (r+1)", "Unexpected decomposition margin")
+    log = (formal / "Logarithmic.lean").read_text()
+    require(statement(log, "logarithmic_saving") ==
+            "∀ c : ℝ, 0 < c → c < 15/1024 → ∃ r₀ : ℕ, ∀ r : ℕ, r₀ ≤ r → "
+            "∀ (n : ℕ) (F M : Family (Fin n)), Uniform (r+1) F → MaximalSize F M → "
+            "∃ C : Family (Fin n), Uniform r C ∧ Covers F C ∧ "
+            "(C.card:ℝ) ≤ ((r:ℝ)+1-c*(log ((r:ℝ)+1) / log 2)) * M.card",
+            "Unexpected change to the logarithmic theorem")
+    print("Explicit Erdős threshold and conclusion, decomposition margin and both cover bounds checked.")
     print(f"Five definitions and the large-rank conclusion match Formal Conjectures at {rev}.")
     print("Both conclusions in Full.lean have no density hypothesis.")
 

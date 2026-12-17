@@ -6,7 +6,7 @@ permissions:
 
 jobs:
   verify:
-    name: Lean verification including the local density estimate
+    name: Lean verification of both articles
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -55,11 +55,11 @@ jobs:
       - name: Public verification record
         run: |
           {
-            echo '## Erdős 719 · Main article and explicit marking lemma'
+            echo '## Erdős 719 · Main article and logarithmic supplement'
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'Main article fully checked, with no density hypothesis. Supplementary Lemma 7 also checked. Fresh kernel replay passed.'
+            echo 'Both articles checked, including the explicit threshold, decomposition margin and logarithmic coefficient. Fresh kernel replay passed.'
             echo
             echo '~~~text'
             grep 'axioms' results/axioms.txt

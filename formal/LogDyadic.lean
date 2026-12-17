@@ -1,0 +1,63 @@
+import LogPeel
+import Dyadic
+
+/- Multiply the reservation charge by twice the sampling boost.
+The purchase bound loses a full factor of t. -/
+set_option autoImplicit false
+open Finset Sauer
+noncomputable section
+namespace SuperSauer.LogGain
+variable {α : Type*} [DecidableEq α] {F M B : Family α} {U V C D A T : Finset α}
+    {r k t : ℕ}
+variable {q L x a s : ℝ}
+
+theorem level_bill (g : Range r t q L) {j : ℕ} (maxi : MaximalSize F M)
+    (hm : 0 < M.card) (hB : Light r t M B) (hF : B ⊆ F)
+    (high : weight M B q < 2^(j+1) * M.card) :
+    ∃ Y R P : Family α, Peel r M B Y R P ∧ weight M Y q < 2^j * M.card ∧
+      (R.card:ℝ) ≤ 64*boost t*t*M.card ∧
+      (P.card:ℝ) ≤ 32*(M.card:ℝ)/L * (1/stepScale t j) := by
+  have h2 : (0:ℝ) < 2^j := by positivity
+  have ht := g.tpos
+  have hap := boost_pos t
+  have hl : 0 < L := by linarith [g.bigL]
+  have ha := stepScale_one t j
+  have ha0 : 0 < stepScale t j := by linarith only [ha]
+  obtain ⟨Y,R,P,pe,sm,e⟩ := reduce_level g maxi hm (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2)
+    (n:=j)) ha (stepScale_bound _ _) hB hF
+  have hn := weight_nonneg M Y g.qpos.le
+  have hr : 0 ≤ (R.card:ℝ) * (2^j/(32*boost t*t)) := by positivity
+  have hp : 0 ≤ (P.card:ℝ) * (2^j*L*stepScale t j/16) := by positivity
+  rw [pow_succ] at high
+  refine ⟨Y,R,P,pe,sm,?_,?_⟩
+  · apply le_of_mul_le_mul_right _ (show (0:ℝ) < 2^j/(32*boost t*t) by positivity)
+    have z : 64*boost t*(t:ℝ)*M.card * (2^j/(32*boost t*t)) = 2^j*2*M.card := by field_simp; norm_num
+    rw [z]
+    linarith only [e,hn,hp,high]
+  · apply le_of_mul_le_mul_right _ (show (0:ℝ) < 2^j*L*stepScale t j/16 by positivity)
+    have z : 32*(M.card:ℝ)/L * (1/stepScale t j) * (2^j*L*stepScale t j/16) =
+        2^j*2*M.card := by field_simp; ring
+    rw [z]
+    linarith only [e,hn,hr,high]
+
+theorem dyadic (g : Range r t q L) (maxi : MaximalSize F M) (hm : 0 < M.card)
+    (j : ℕ) (hB : Light r t M B) (hF : B ⊆ F) (high : weight M B q < 2^j * M.card) :
+    ∃ Y R P : Family α, Peel r M B Y R P ∧ weight M Y q < M.card ∧
+      (R.card:ℝ) ≤ j*(64*boost t*t*M.card) ∧
+      (P.card:ℝ) ≤ 32*(M.card:ℝ)/L * (tail t 0 - tail t j) := by
+  induction j generalizing B with
+  | zero =>
+    exact ⟨B,∅,∅,Peel.nil _ _ _,by simpa using high,by simp,by simp⟩
+  | succ j ih =>
+    obtain ⟨Y,R,P,h1,hy,r1,p1⟩ := level_bill g maxi hm hB hF high
+    obtain ⟨Z,R',P',h2,hz,r2,p2⟩ := ih (hB.sub h1.sub) (h1.sub.trans hF) hy
+    refine ⟨Z,_,_,h1.merge h2,hz,?_,?_⟩
+    · have h : ((R ∪ R').card:ℝ) ≤ (R.card:ℝ)+R'.card := by exact_mod_cast card_union_le _ _
+      rw [Nat.cast_succ,add_mul,one_mul]
+      linarith only [h,r1,r2]
+    · have h : ((P ∪ P').card:ℝ) ≤ (P.card:ℝ)+P'.card := by exact_mod_cast card_union_le _ _
+      rw [tail_step g.two j] at p2
+      linarith only [h,p1,p2]
+
+
+end SuperSauer.LogGain
