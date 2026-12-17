@@ -1,7 +1,33 @@
-import Selection
-import Arithmetic
+import Transfer
 
 #print axioms SuperSauer.normalize
 #print axioms SuperSauer.conditional_sum
-#print axioms SuperSauer.isolation
 #print axioms SuperSauer.rounding
+#print axioms SuperSauer.isolation
+#print axioms SuperSauer.extract_set
+#print axioms SuperSauer.two_common
+#print axioms SuperSauer.one_external
+#print axioms SuperSauer.Light.heavy
+#print axioms SuperSauer.level_bill
+#print axioms SuperSauer.dyadic
+#print axioms SuperSauer.Light.bound_cheap
+#print axioms SuperSauer.Light.truncate
+#print axioms SuperSauer.reduce_all
+#print axioms SuperSauer.repair_one
+#print axioms SuperSauer.move_inside
+#print axioms SuperSauer.joint_eq
+#print axioms SuperSauer.Cap.local_size
+#print axioms SuperSauer.Cap.joint_le
+#print axioms SuperSauer.no_high
+#print axioms SuperSauer.marginal
+#print axioms SuperSauer.deletion_choice
+#print axioms SuperSauer.assemble
+#print axioms SuperSauer.finite_cover
+#print axioms SuperSauer.cover_of_cap
+#print axioms Sauer.erdos_719_of_cover
+#print axioms SuperSauer.erdos_719_of_cap
+#print axioms SuperSauer.log_choice
+#print axioms SuperSauer.factor_estimate
+#print axioms SuperSauer.choose_marginal
+#print axioms SuperSauer.face_cover_from_density
+#print axioms SuperSauer.erdos_719_from_density

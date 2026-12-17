@@ -17,7 +17,18 @@ See Sections 2–5 of the article for the argument and Section 6 for its relatio
 
 ## Verification scope
 
-**The main theorem and corollary are written proofs.** The accompanying Lean files verify four auxiliary steps only. [Selection.lean](formal/Selection.lean) gives the finite isolation argument in Lemma 3. [Arithmetic.lean](formal/Arithmetic.lean) gives normalization, the conditional sum bound and final rounding arithmetic. The public workflow checks these steps, tests three weakened hypotheses and replays the kernel with fresh imports. A green check applies to those files.
+**The finite proof (Sections 2–4) and the transfer from the cited density estimate are formalized.** [Transfer.lean](formal/Transfer.lean) displays the sole external mathematical input as a hypothesis named `DensityInput`. It is the portion of the Pikhurko–Yang–Zhu bound used in Section 5, on every finite ground set by averaging. This revision does not provide a proof of that input in Lean. The full mathematical argument, including the precise reference, is in the article.
+
+| Result | Lean declaration | Scope |
+| --- | --- | --- |
+| Sampling | [Light.heavy](formal/Heavy.lean) | Unconditional Lemma 3 |
+| Capacity truncation and costs | [reduce_all](formal/Budget.lean) | Unconditional Lemma 4 |
+| Exchangeability | [Cap.joint_le](formal/Joint.lean) | All specified faces in a single set |
+| Cover for any supplied cap | [finite_cover](formal/Reduction.lean) | Unconditional finite reduction in Lemma 5 |
+| Theorem 1 | [face_cover_from_density](formal/Transfer.lean) | Explicit density hypothesis |
+| Corollary 2 | [erdos_719_from_density](formal/Transfer.lean) | Same explicit hypothesis, all orders |
+
+The audit compares five definitions and the restricted conclusion against a pinned version of Formal Conjectures, checks 31 axiom reports, rejects three weakened hypotheses and replays the kernel with fresh imports. The density hypothesis is a theorem argument, so its status cannot be inferred just from the axiom reports.
 
 [Exact checks](ci/check.py) independently enumerate small instances of the two packing geometry counts, test the parameter bounds including the truncation scale and enumerate the marking probabilities on a single set. These checks are illustrations, not proofs of the general estimates.
 
@@ -28,13 +39,14 @@ Run in a fresh checkout with Python 3.10 or later, Git, Bash and Elan. The toolc
 ```bash
 sha256sum --check SHA256SUMS
 python3 -B ci/check.py
+python3 -B ci/upstream.py --upstream
 export MATHLIB_NO_CACHE_ON_UPDATE=1
 python3 -B ci/fetch.py
 cd formal
 lake exe cache get $(cat MathlibModules.txt)
 lake build --wfail
 lake env lean -DwarningAsError=true Audit.lean > ../axioms.txt
-python3 -B ../ci/check.py --axioms ../axioms.txt
+python3 -B ../ci/upstream.py --axioms ../axioms.txt
 lake env leanchecker --fresh -v Audit
 cd ..
 python3 -B ci/negative.py
